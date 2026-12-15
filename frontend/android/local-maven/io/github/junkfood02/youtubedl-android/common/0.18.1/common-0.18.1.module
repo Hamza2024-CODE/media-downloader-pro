@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.junkfood02.youtubedl-android",
+    "module": "common",
+    "version": "0.18.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.7.22"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "common-0.18.1.aar",
+          "url": "common-0.18.1.aar",
+          "size": 5186,
+          "sha512": "3297e9ed5121b6ca163c6cb63070771208521d901f410626d7dc11e43a6e43c3caa7a1dec6999aa170109e4c5d6cd86a98b686a45c4bb5b801d26c39dce03ea8",
+          "sha256": "e0c0530bdbdf203e1598e900085d3582e27360731872872f3a67f23a9b24c0b5",
+          "sha1": "9ba9e200d6680959301b6fd8ba1698ee4a28cec1",
+          "md5": "f8aa4b783963a099164b8e05f84a987e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.7.22"
+          }
+        },
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.4.2"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.8.0"
+          }
+        },
+        {
+          "group": "commons-io",
+          "module": "commons-io",
+          "version": {
+            "requires": "2.5"
+          }
+        },
+        {
+          "group": "org.apache.commons",
+          "module": "commons-compress",
+          "version": {
+            "requires": "1.12"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "common-0.18.1.aar",
+          "url": "common-0.18.1.aar",
+          "size": 5186,
+          "sha512": "3297e9ed5121b6ca163c6cb63070771208521d901f410626d7dc11e43a6e43c3caa7a1dec6999aa170109e4c5d6cd86a98b686a45c4bb5b801d26c39dce03ea8",
+          "sha256": "e0c0530bdbdf203e1598e900085d3582e27360731872872f3a67f23a9b24c0b5",
+          "sha1": "9ba9e200d6680959301b6fd8ba1698ee4a28cec1",
+          "md5": "f8aa4b783963a099164b8e05f84a987e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "common-0.18.1-sources.jar",
+          "url": "common-0.18.1-sources.jar",
+          "size": 2098,
+          "sha512": "5557a727b94dcdb0232d40d90b59dd29794d1b47072c16776c3bf017fa2085e5fa584d39a53a99bab43d40f369782b5e93d046aae3444639c74ab31590f0053c",
+          "sha256": "7db17b16e5a66572aa40c8866941ae11f3f49128849beb2dc004dac84ca06a9b",
+          "sha1": "4778e544dffa47af36e89a36e9a65d4028b34659",
+          "md5": "9a0b0656de4df78e708dc622285bc18f"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+﻿node_modules/
+**/node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Large generated binaries
+*.apk
+*.apk.idsig
+*.mp4
+*.mov
+
+# Generated media storage
+storage/media/*
+!storage/media/.gitkeep
+
+# Build outputs
+frontend/android/app/build/
+frontend/dist/

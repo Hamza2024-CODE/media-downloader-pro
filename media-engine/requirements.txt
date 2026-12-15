@@ -1,0 +1,10 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+httpx>=0.28.1
+yt-dlp[default]>=2026.1.0
+redis>=5.2.1
+pydantic>=2.11.0
+pydantic-settings>=2.8.0
+python-multipart>=0.0.20
+pytest>=8.3.5
+pytest-asyncio>=0.26.0

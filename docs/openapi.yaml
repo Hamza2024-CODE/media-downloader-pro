@@ -1,0 +1,310 @@
+openapi: 3.1.0
+info:
+  title: Media Downloader Pro API
+  version: 1.0.0
+  description: RESTful API for authorized media analysis, downloading, FFmpeg conversion, queue management, media library, playlists, and administration.
+servers:
+  - url: http://localhost:8088/api/v1
+    description: Local Docker Nginx Gateway
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: SanctumToken
+  schemas:
+    AnalyzeRequest:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+          format: uri
+    CreateDownloadRequest:
+      type: object
+      required: [url, provider, media_type, target_format]
+      properties:
+        url: { type: string, format: uri }
+        provider: { type: string, example: direct_http }
+        media_type: { type: string, enum: [video, audio] }
+        target_format: { type: string, example: mp4 }
+        quality_label: { type: string, example: 1080p Full HD }
+        format_id: { type: string }
+        audio_bitrate_kbps: { type: integer, minimum: 64, maximum: 320 }
+security:
+  - bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user account
+      security: []
+      responses:
+        "201": { description: Account created with Sanctum token }
+  /auth/login:
+    post:
+      summary: Authenticate user and issue Sanctum bearer token
+      security: []
+      responses:
+        "200": { description: Authenticated user and token }
+  /auth/me:
+    get:
+      summary: Return current user profile, roles, and settings
+      responses:
+        "200": { description: Current user object }
+  /auth/logout:
+    post:
+      summary: Revoke current bearer token
+      responses:
+        "200": { description: Logged out }
+  /media/providers:
+    get:
+      summary: List supported media providers and live policy capabilities
+      responses:
+        "200": { description: Provider capability matrix }
+  /media/analyze:
+    post:
+      summary: Validate URL against SSRF/provider policy and inspect available media formats
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnalyzeRequest" }
+      responses:
+        "200": { description: Media metadata, compliance notice, and available formats }
+        "403": { description: Blocked by SSRF or security policy }
+        "422": { description: Invalid URL or unsupported/protected source }
+  /downloads:
+    get:
+      summary: List current user's download jobs
+      responses:
+        "200": { description: Paginated or full list of download jobs }
+    post:
+      summary: Queue a new media download or conversion job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateDownloadRequest" }
+      responses:
+        "201": { description: Download job created and dispatched }
+  /downloads/stream-token:
+    get:
+      summary: Issue short-lived SSE stream token for real-time download progress
+      responses:
+        "200": { description: Stream token and SSE endpoint URL }
+  /downloads/{id}:
+    get:
+      summary: Get live status and progress of a download job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Download job details }
+  /downloads/{id}/pause:
+    post:
+      summary: Pause an active download job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Pause requested }
+  /downloads/{id}/resume:
+    post:
+      summary: Resume a paused download job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Job re-queued }
+  /downloads/{id}/cancel:
+    post:
+      summary: Cancel an active job or remove an inactive job record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Cancelled }
+  /downloads/{id}/retry:
+    post:
+      summary: Retry a failed download job
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Job re-queued }
+  /library:
+    get:
+      summary: Search, filter, and sort processed media library files
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: type
+          in: query
+          schema: { type: string, enum: [video, audio] }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [date, size, title, type] }
+      responses:
+        "200": { description: Media library files }
+  /library/{id}:
+    delete:
+      summary: Soft-delete a media file and remove stored binary
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Deleted }
+  /library/{id}/signed-url:
+    post:
+      summary: Generate a short-lived signed download URL for browser streaming
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Temporary signed URL }
+  /library/{id}/metadata:
+    get:
+      summary: Inspect FFprobe format and stream metadata for a stored library file
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Stream and container metadata }
+  /library/{id}/convert:
+    post:
+      summary: Convert an existing library file to another video or audio format using FFmpeg
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "201": { description: Conversion job started }
+  /library/{id}/subtitle:
+    get:
+      summary: Download extracted SRT or VTT subtitle track
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Subtitle file }
+  /library/{id}/download:
+    get:
+      summary: Stream a media file using chunked/X-Accel-Redirect delivery
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Binary media stream }
+  /playlists:
+    get:
+      summary: List user playlists
+      responses:
+        "200": { description: Playlist list }
+  /playlists/batch:
+    post:
+      summary: Queue selected playlist items for batch downloading
+      responses:
+        "201": { description: Playlist batch queued }
+  /playlists/{id}/retry-failed:
+    post:
+      summary: Retry all failed items in a playlist
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Failed items re-queued }
+  /playlists/{id}/zip-url:
+    post:
+      summary: Generate signed URL to stream completed playlist files as a ZIP archive
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Temporary signed ZIP URL }
+  /presets:
+    get:
+      summary: List user export presets
+      responses:
+        "200": { description: Presets list }
+    post:
+      summary: Save a new export preset
+      responses:
+        "201": { description: Preset created }
+  /dashboard/statistics:
+    get:
+      summary: Retrieve download metrics, storage totals, and recent media
+      responses:
+        "200": { description: Dashboard statistics }
+  /history:
+    get:
+      summary: List completed and failed download history entries
+      responses:
+        "200": { description: Download history list }
+  /settings:
+    put:
+      summary: Update current user's language, theme, and default format preferences
+      responses:
+        "200": { description: Updated preferences }
+  /system/health:
+    get:
+      summary: Check database, Redis, and Python media engine health
+      security: []
+      responses:
+        "200": { description: System health status }
+  /admin/overview:
+    get:
+      summary: Administrator overview of users, roles, providers, limits, failed jobs, system resources, and audit logs
+      responses:
+        "200": { description: Admin dashboard payload }
+        "403": { description: Forbidden for non-admin users }
+  /admin/users/{id}/toggle-active:
+    put:
+      summary: Activate or suspend a user account
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Updated user active state }
+  /admin/roles/{id}/permissions:
+    put:
+      summary: Update permissions assigned to a role
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Updated role permissions }
+  /admin/storage/cleanup:
+    post:
+      summary: Clean orphaned temporary files from temp storage
+      responses:
+        "200": { description: Removed file count and freed bytes }

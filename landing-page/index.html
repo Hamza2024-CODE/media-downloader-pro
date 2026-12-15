@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZedMedia — Media Downloader Pro v3.0 | Streaming, Quran, DZA Music &amp; 4K Engine</title>
+  <meta name="description" content="Download ZedMedia (Media Downloader Pro Studio v3.0) at zedmedia.xo.je. Embedded Python, yt-dlp, FFmpeg, Holy Quran live recitations, Algerian (DZA) &amp; global music streaming, Audio Spectrum Visualizer, Car Mode, AMOLED Always-On Display, and Home Widget." />
+  <link rel="canonical" href="https://zedmedia.xo.je/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zedmedia.xo.je/" />
+  <meta property="og:title" content="ZedMedia — Media Downloader Pro Studio v3.0" />
+  <meta property="og:description" content="On-device 4K downloader, Holy Quran streaming, Algerian DZA music, System Equalizer, and AMOLED Always-On Display." />
+  <meta property="og:image" content="https://zedmedia.xo.je/assets/icon-512.png" />
+  <link rel="icon" type="image/png" href="./assets/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-solid: #0c0c0f;
+      --surface-2: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --accent: #ffffff;
+      --accent-fg: #09090b;
+      --secondary: #a1a1aa;
+      --hero-bg: rgba(255, 255, 255, 0.06);
+      --accent-soft: rgba(255, 255, 255, 0.14);
+      --accent-glow: rgba(255, 255, 255, 0.1);
+      --grid-line: rgba(255, 255, 255, 0.04);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      --nav-bg: rgba(10, 10, 14, 0.72);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f4f6;
+      --surface: rgba(255, 255, 255, 0.68);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(255, 255, 255, 0.88);
+      --border: rgba(9, 9, 11, 0.1);
+      --border-strong: rgba(9, 9, 11, 0.25);
+      --text: #09090b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --accent: #09090b;
+      --accent-fg: #ffffff;
+      --secondary: #52525b;
+      --hero-bg: rgba(255, 255, 255, 0.76);
+      --accent-soft: rgba(9, 9, 11, 0.09);
+      --accent-glow: rgba(113, 113, 122, 0.2);
+      --grid-line: rgba(9, 9, 11, 0.04);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+      --nav-bg: rgba(255, 255, 255, 0.74);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient-blobs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .blob {
+      position: absolute; border-radius: 999px; filter: blur(95px);
+      background: var(--accent-glow); transition: background 0.35s ease;
+    }
+    .blob-1 { width: 440px; height: 440px; top: -120px; left: -100px; }
+    .blob-2 { width: 460px; height: 460px; top: 30%; right: -120px; }
+    .blob-3 { width: 380px; height: 380px; bottom: 5%; left: 30%; }
+
+    .container { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Floating Glass Pill Header */
+    .nav-wrap {
+      position: sticky; top: 14px; z-index: 40;
+      max-width: 1180px; margin: 0 auto; padding: 0 24px;
+    }
+    .nav-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand img {
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1px solid var(--border-strong); object-fit: cover;
+    }
+    .brand-title { font-weight: 800; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; }
+    .brand-sub { font-size: 0.7rem; color: var(--muted); display: block; white-space: nowrap; }
+
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 0.82rem; font-weight: 600;
+      transition: color 0.15s ease; white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .ctrl-btn, .lang-select {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 12px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      backdrop-filter: blur(14px);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .ctrl-btn:hover, .lang-select:hover { border-color: var(--border-strong); }
+    .lang-select option { background: var(--surface-solid); color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 56px 0 52px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 44px; align-items: center;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      color: var(--text); font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.02em; margin-bottom: 18px; backdrop-filter: blur(14px);
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); }
+    .hero h1 {
+      font-size: clamp(2.05rem, 4.1vw, 3.35rem);
+      font-weight: 900; line-height: 1.12; letter-spacing: -0.04em; margin-bottom: 16px;
+    }
+    .hero-muted-title { color: var(--muted); display: block; margin-top: 4px; }
+    .hero p { font-size: 0.98rem; color: var(--muted); max-width: 560px; margin-bottom: 24px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 16px; border: 1px solid var(--accent);
+      background: var(--accent); color: var(--accent-fg);
+      font-weight: 800; font-size: 0.92rem; text-decoration: none;
+      box-shadow: 0 12px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 20px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      color: var(--text); font-weight: 700; font-size: 0.9rem; text-decoration: none;
+      backdrop-filter: blur(16px);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    .apk-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.75rem; color: var(--muted); margin-bottom: 20px; }
+    .apk-meta span {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+
+    /* Live 3-Color Studio Palette Demo */
+    .palette-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(18px); width: fit-content; max-width: 100%;
+    }
+    .palette-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-inline-end: 4px; }
+    .swatch-btn {
+      width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--border-strong);
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+      position: relative; overflow: hidden;
+    }
+    .swatch-btn:hover, .swatch-btn.active { transform: scale(1.16); border-color: var(--text); }
+    .color-native {
+      width: 26px; height: 26px; border: none; background: transparent; cursor: pointer; padding: 0;
+    }
+
+    /* Interactive Multi-Screen Phone Preview Mockup */
+    .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .screen-tabs {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+      border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+    .screen-tab-btn {
+      border: none; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .screen-tab-btn.active { background: var(--accent); color: var(--accent-fg); }
+
+    .phone {
+      width: 326px; border-radius: 44px; padding: 12px;
+      background: var(--surface-2); border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow); backdrop-filter: blur(22px);
+    }
+    .phone-screen {
+      background: var(--bg); border-radius: 34px; padding: 14px;
+      min-height: 556px; display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+      transition: background 0.35s ease;
+    }
+    .phone-screen.aod-oled { background: #000000 !important; border-color: rgba(255,255,255,0.16); color: #ffffff; }
+
+    .phone-top-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      margin-bottom: 12px; backdrop-filter: blur(14px);
+    }
+    .phone-top-left { display: flex; align-items: center; gap: 8px; }
+    .phone-top-left img { width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--border); }
+    .phone-mode-pill {
+      font-size: 0.65rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-fg);
+    }
+    .phone-card {
+      background: var(--hero-bg); border: 1px solid var(--border);
+      border-radius: 18px; padding: 13px; margin-bottom: 10px;
+      backdrop-filter: blur(14px);
+    }
+    .progress-track {
+      height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 9px;
+    }
+    .progress-fill {
+      height: 100%; width: 84%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--secondary));
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .chip {
+      font-size: 0.64rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* Animated Spectrum Wave Bars inside Phone Preview */
+    .spec-bars {
+      display: flex; align-items: flex-end; justify-content: center; gap: 3px;
+      height: 30px; padding: 6px 8px; border-radius: 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); margin-top: 8px;
+    }
+    .spec-bar {
+      width: 3px; border-radius: 999px;
+      background: linear-gradient(to top, var(--accent), var(--secondary));
+      animation: eqPulse 1.1s ease-in-out infinite alternate;
+    }
+    .spec-bar:nth-child(2n) { animation-duration: 0.75s; animation-delay: 0.15s; }
+    .spec-bar:nth-child(3n) { animation-duration: 0.95s; animation-delay: 0.3s; }
+    .spec-bar:nth-child(4n) { animation-duration: 0.62s; animation-delay: 0.45s; }
+    @keyframes eqPulse {
+      from { height: 5px; opacity: 0.45; }
+      to { height: 22px; opacity: 1; }
+    }
+
+    .mini-player-mock {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      margin-bottom: 8px;
+    }
+    .floating-dock {
+      display: flex; align-items: center; justify-content: space-around;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 6px 8px;
+      backdrop-filter: blur(18px);
+    }
+    .dock-item {
+      width: 34px; height: 34px; border-radius: 999px; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .dock-item.active { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-strong); }
+    .dock-avatar {
+      width: 26px; height: 26px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-fg);
+      font-size: 0.7rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+
+    .phone-view { display: none; }
+    .phone-view.active { display: block; }
+
+    /* Sections */
+    .section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 40px; }
+    .section-kicker {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    }
+    .section-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.35rem); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .glass-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 24px;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .glass-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent); color: var(--accent-fg);
+      margin-bottom: 14px; box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .glass-card h3 { font-size: 1.01rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.015em; }
+    .glass-card p { font-size: 0.86rem; color: var(--muted); }
+
+    .mode-card-badge {
+      display: inline-block; font-size: 0.69rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border-strong); margin-bottom: 12px;
+    }
+    .mode-card-badge.solid { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .spec-list { list-style: none; margin-top: 14px; display: grid; gap: 9px; }
+    .spec-list li { display: flex; align-items: center; gap: 9px; font-size: 0.85rem; color: var(--muted); }
+    .spec-list svg { flex-shrink: 0; color: var(--accent); }
+
+    .step-num {
+      display: inline-flex; width: 32px; height: 32px; border-radius: 10px;
+      align-items: center; justify-content: center; font-weight: 900; font-size: 0.86rem;
+      background: var(--accent); color: var(--accent-fg); margin-bottom: 12px;
+    }
+
+    /* Developer Card */
+    .dev-card {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 26px; padding: 36px; box-shadow: var(--shadow); backdrop-filter: blur(22px);
+    }
+    .dev-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 20px; margin-bottom: 26px; padding-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    .dev-id { display: flex; align-items: center; gap: 16px; max-width: 680px; }
+    .dev-avatar {
+      width: 64px; height: 64px; border-radius: 18px;
+      background: var(--accent); color: var(--accent-fg);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.4rem; letter-spacing: -0.04em; flex-shrink: 0;
+    }
+    .dev-trophy {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-fg);
+      font-size: 0.78rem; font-weight: 800;
+    }
+    .dev-pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .dev-pillar {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; font-size: 0.88rem; color: var(--muted);
+    }
+    .dev-pillar-head {
+      display: flex; align-items: center; gap: 8px; color: var(--text);
+      font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;
+    }
+
+    .footer { padding: 40px 0 54px; text-align: center; color: var(--muted); font-size: 0.83rem; border-top: 1px solid var(--border); }
+    .footer-brand { font-weight: 800; color: var(--text); margin-bottom: 6px; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-3, .grid-2, .dev-pillars { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 36px 0 34px; }
+      .section { padding: 44px 0; }
+      .dev-card { padding: 24px; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-wrap, .container { padding: 0 14px; }
+      .nav-pill { padding: 8px 12px; gap: 8px; }
+      .brand { gap: 8px; flex: 1; min-width: 0; }
+      .brand img { width: 32px; height: 32px; flex-shrink: 0; }
+      .brand > div { min-width: 0; overflow: hidden; }
+      .brand-title { font-size: 0.9rem; display: block; overflow: hidden; text-overflow: ellipsis; }
+      .brand-sub { display: none; }
+      .ctrl-btn, .lang-select { padding: 6px 9px; font-size: 0.72rem; }
+      .cta-row .btn-primary, .cta-row .btn-secondary { width: 100%; justify-content: center; }
+      .phone { width: 100%; max-width: 326px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="nav-wrap">
+    <header class="nav-pill">
+      <a href="#top" class="brand">
+        <img src="./assets/icon-512.png" alt="Media Downloader Pro" />
+        <div>
+          <span class="brand-title">ZedMedia</span>
+          <span class="brand-sub" data-i18n="navSub">zedmedia.xo.je · Studio v3.0</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#features" data-i18n="navFeatures">All Features</a>
+        <a href="#modes" data-i18n="navModes">Platforms</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="#developer" data-i18n="navDev">Architect</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+        <button id="themeToggle" class="ctrl-btn" type="button" aria-label="Toggle theme">
+          <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">
+            <span class="badge-dot"></span>
+            <span data-i18n="badge">Studio v3.0 · On-Device Python + FFmpeg + Quran + DZA Music + AOD</span>
+          </span>
+          <h1>
+            <span data-i18n="heroTitle1">Complete 4K Downloader</span>
+            <span class="hero-muted-title" data-i18n="heroTitle2">&amp; Live Audio &amp; Media Studio</span>
+          </h1>
+          <p data-i18n="heroDesc">
+            Runs independently on your phone via Wi-Fi or mobile data with embedded Python, yt-dlp, and FFmpeg — plus direct Holy Quran streaming, Algerian (DZA) &amp; global music, Audio Spectrum Visualizer, Car Mode, AMOLED Always-On Display, System Equalizer, and Home Screen Widget.
+          </p>
+
+          <div class="cta-row">
+            <a href="./MediaDownloaderPro-v1.0.apk" download="ZedMedia-Studio-v3.0.apk" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="downloadBtn">Download Android APK (v3.0)</span>
+            </a>
+            <a id="openWebBtn" href="#features" class="btn-secondary" data-i18n="exploreBtn">Explore All Features</a>
+          </div>
+
+          <div class="apk-meta">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+              <span>Android 7.0 – 16 · 148 MB APK</span>
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span>Quran + DZA Music + Equalizer</span>
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span>AMOLED AOD + Home Widget</span>
+            </span>
+          </div>
+
+          <!-- Interactive 3-Color Studio Palette Demo -->
+          <div class="palette-bar">
+            <span class="palette-label" data-i18n="paletteLabel">3-Color Studio:</span>
+            <button type="button" class="swatch-btn active" data-preset="mono" title="Monochrome" style="background: linear-gradient(135deg, #09090b 50%, #ffffff 50%);"></button>
+            <button type="button" class="swatch-btn" data-preset="ocean" title="Cyan / Blue / Navy" style="background: linear-gradient(135deg, #06b6d4 50%, #3b82f6 50%);"></button>
+            <button type="button" class="swatch-btn" data-preset="emerald" title="Emerald / Teal / Pine" style="background: linear-gradient(135deg, #10b981 50%, #14b8a6 50%);"></button>
+            <button type="button" class="swatch-btn" data-preset="amber" title="Amber / Gold / Slate" style="background: linear-gradient(135deg, #f59e0b 50%, #f43f5e 50%);"></button>
+            <button type="button" class="swatch-btn" data-preset="violet" title="Violet / Magenta / Obsidian" style="background: linear-gradient(135deg, #8b5cf6 50%, #ec4899 50%);"></button>
+            <input type="color" id="landingColorPicker" class="color-native" value="#06b6d4" title="Custom color" />
+          </div>
+        </div>
+
+        <!-- Interactive Multi-Mode Glass Phone Mockup -->
+        <div class="phone-wrap">
+          <div class="screen-tabs" role="tablist" aria-label="Phone Screen Preview">
+            <button type="button" class="screen-tab-btn active" data-screen="studio" data-i18n="tabStudio">Studio</button>
+            <button type="button" class="screen-tab-btn" data-screen="dza" data-i18n="tabDza">DZA</button>
+            <button type="button" class="screen-tab-btn" data-screen="quran" data-i18n="tabQuran">Quran</button>
+            <button type="button" class="screen-tab-btn" data-screen="aod" data-i18n="tabAod">AOD</button>
+          </div>
+
+          <div class="phone">
+            <div class="phone-screen" id="phoneScreen">
+              <!-- Top Pill -->
+              <div class="phone-top-pill">
+                <div class="phone-top-left">
+                  <img src="./assets/icon-512.png" alt="MDP" />
+                  <span style="font-size:0.75rem;font-weight:800;">MDP Studio v3.0</span>
+                </div>
+                <span class="phone-mode-pill" data-i18n="phoneModePill">PHONE</span>
+              </div>
+
+              <!-- View 1: Studio Downloader + Player -->
+              <div class="phone-view active" id="view-studio">
+                <div class="phone-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;font-weight:700;">
+                    <span data-i18n="phoneTask">4K HDR + Audio Mux</span>
+                    <span>84%</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill"></div></div>
+                  <div class="pill-row">
+                    <span class="chip">MP4 2160p</span>
+                    <span class="chip">FFmpeg Trim</span>
+                    <span class="chip">QR Share</span>
+                  </div>
+                </div>
+
+                <div class="phone-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;font-weight:700;margin-bottom:4px;">
+                    <span data-i18n="phonePlayerTitle">System EQ &amp; Spectrum</span>
+                    <span style="color:var(--muted);font-size:0.68rem;">Android 5-Band</span>
+                  </div>
+                  <div style="font-size:0.71rem;color:var(--muted);" data-i18n="phonePlayerSub">
+                    MediaStyle lock-screen artwork, Home Screen Widget, Car Mode, A-B Loop &amp; Sleep Timer.
+                  </div>
+                  <div class="spec-bars" aria-hidden="true">
+                    <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                    <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                    <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                    <div class="spec-bar"></div><div class="spec-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 2: Algerian Music Hub (DZA) -->
+              <div class="phone-view" id="view-dza">
+                <div class="phone-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="font-size:0.76rem;font-weight:800;" data-i18n="mockDzaTitle">Algerian Music · DZA</span>
+                    <span class="chip">DZA</span>
+                  </div>
+                  <div class="pill-row" style="margin-top:0;">
+                    <span class="chip" style="background:var(--accent);color:var(--accent-fg);">الراي</span>
+                    <span class="chip">الشعبي</span>
+                    <span class="chip">القبائلي</span>
+                    <span class="chip">الشاوي</span>
+                    <span class="chip">الأندلسية</span>
+                  </div>
+                </div>
+
+                <div class="phone-card">
+                  <div style="font-size:0.74rem;font-weight:800;">Cheb Hasni · El Hachemi · Idir</div>
+                  <div style="font-size:0.68rem;color:var(--muted);margin-top:3px;" data-i18n="mockDzaSub">
+                    Direct artist search by DZA country code + live Algerian stations with zero downloads.
+                  </div>
+                  <div class="spec-bars" aria-hidden="true">
+                    <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                    <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                    <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 3: Holy Quran Live -->
+              <div class="phone-view" id="view-quran">
+                <div class="phone-card" dir="rtl" style="text-align:right;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="font-size:0.78rem;font-weight:800;">القرآن الكريم · سورة الفاتحة</span>
+                    <span class="chip">246+ قارئ</span>
+                  </div>
+                  <p style="font-size:0.86rem;line-height:1.9;color:var(--text);">
+                    بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ﴿١﴾ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ﴿٢﴾
+                  </p>
+                  <div class="pill-row">
+                    <span class="chip" style="background:var(--accent);color:var(--accent-fg);">تكرار الآية</span>
+                    <span class="chip">تكرار السورة</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 4: Always-On Display (AMOLED) -->
+              <div class="phone-view" id="view-aod">
+                <div style="text-align:center;padding:24px 8px 16px;">
+                  <div dir="ltr" style="font-family:monospace;font-size:2.6rem;font-weight:300;letter-spacing:0.12em;">14:42</div>
+                  <div style="font-size:0.7rem;color:#a1a1aa;margin-bottom:18px;">AMOLED Power Saving · MediaSession</div>
+                  <div class="phone-card" style="background:#000000;border-color:rgba(255,255,255,0.14);text-align:center;">
+                    <div style="font-size:0.8rem;font-weight:800;">سورة الرحمن · مشاري العفاسي</div>
+                    <div style="font-size:0.68rem;color:#a1a1aa;margin-top:2px;">MP3Quran · Repeat Surah</div>
+                    <div class="spec-bars" style="background:transparent;border:none;">
+                      <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                      <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom MiniPlayer & Floating Pill Dock -->
+              <div>
+                <div class="mini-player-mock">
+                  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                    <div class="dock-avatar">M</div>
+                    <div style="min-width:0;">
+                      <div style="font-size:0.72rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Timimoun Night · DZA Stream</div>
+                      <div style="font-size:0.64rem;color:var(--muted);">02:14 / 04:56 · On-Device</div>
+                    </div>
+                  </div>
+                  <span class="phone-mode-pill">II</span>
+                </div>
+
+                <div class="floating-dock" aria-hidden="true">
+                  <div class="dock-item active">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  </div>
+                  <div class="dock-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </div>
+                  <div class="dock-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></svg>
+                  </div>
+                  <div class="dock-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                  </div>
+                  <div class="dock-item"><div class="dock-avatar">H</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Feature Showcase (12 Modules) -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="featuresKicker">Complete Platform Suite</span>
+          <h2 data-i18n="featuresTitle">Every Feature Built Into Studio v3.0</h2>
+          <p data-i18n="featuresSub">Engineered for on-device downloading, live Quran &amp; Algerian music streaming, AMOLED standby control, and privacy without bypassing DRM.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+            </div>
+            <h3 data-i18n="f1Title">Standalone Phone Server</h3>
+            <p data-i18n="f1Desc">Embedded Python, yt-dlp, and FFmpeg work straight over your phone Wi-Fi or 4G/5G with a Foreground Service so downloads continue when minimized.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3 data-i18n="f11Title">Algerian (DZA) &amp; Global Music</h3>
+            <p data-i18n="f11Desc">Dedicated DZA section covering Raï, Chaâbi, Kabyle, Chaoui, Andalusi, and Algerian Variety with singer search by country code DZA and live DZA radio streams — online playback only.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3 data-i18n="f10Title">Holy Quran Live Streaming</h3>
+            <p data-i18n="f10Desc">Browse 246+ reciters from MP3Quran v3 and 114 Surahs with crisp Uthmani script from Quran.com v4, verse-by-verse playback, Repeat Ayah/Surah, and zero downloads.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <h3 data-i18n="f12Title">Car Mode, AMOLED AOD &amp; Widget</h3>
+            <p data-i18n="f12Desc">Configurable Always-On Display with AMOLED power saving, automatic standby activation, Car Driving UI, Audio Spectrum Visualizer, and Android Home Screen Widget.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3 data-i18n="f2Title">System Equalizer &amp; Studio Player</h3>
+            <p data-i18n="f2Desc">Hardware Android Equalizer active in background &amp; lock-screen MediaSession, 0.5x–2.0x speed, A-B loop, Sleep Timer, PiP, and playlists.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h12"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/></svg>
+            </div>
+            <h3 data-i18n="f3Title">FFmpeg Trim, Compress &amp; GIF</h3>
+            <p data-i18n="f3Desc">Cut exact segments (MM:SS / HH:MM:SS), re-scale resolution (360p–4320p), tune CRF compression, and export animated GIFs or JPG frames.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h3v3H7z"/><path d="M14 7h3v3h-3z"/><path d="M7 14h3v3H7z"/><path d="M14 14h3v3h-3z"/></svg>
+            </div>
+            <h3 data-i18n="f4Title">Wi-Fi QR Transfer &amp; System Share</h3>
+            <p data-i18n="f4Desc">Generate an instant QR code backed by a built-in HTTP Range server to transfer files to any nearby phone or PC, or share via Android Share Sheet.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 data-i18n="f5Title">Private PIN Vault &amp; Gallery Export</h3>
+            <p data-i18n="f5Desc">Protect sensitive downloads inside a SHA-256 PIN-locked vault, inspect FFprobe streams, or save directly into phone Gallery and Music.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/></svg>
+            </div>
+            <h3 data-i18n="f6Title">Glassmorphism &amp; 3-Color Studio</h3>
+            <p data-i18n="f6Desc">Monochrome glass design with floating pill navigation for phones and iPads, Dark/Light modes, and a live 3-color palette studio.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 data-i18n="f7Title">Subtitles (.SRT/.VTT) &amp; ID3 Tags</h3>
+            <p data-i18n="f7Desc">Extract, embed, or burn captions, view synced lyrics in the player, and rewrite Title, Artist, and Album metadata tags inside audio and MP4 files.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <h3 data-i18n="f8Title">One-Click Presets &amp; Deduplication</h3>
+            <p data-i18n="f8Desc">Save custom export presets, automatically warn before re-downloading existing links, monitor live speed and ETA, and manage batch playlists cleanly.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </div>
+            <h3 data-i18n="f9Title">SSRF Security &amp; Intent Share</h3>
+            <p data-i18n="f9Desc">Share URLs directly from YouTube or browser into Media Downloader Pro via Android Intent, guarded by strict SSRF filtering and magic-byte validation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Platform Architecture -->
+    <section id="modes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="modesKicker">Multi-Platform Architecture</span>
+          <h2 data-i18n="modesTitle">Android, iPad, iOS &amp; Full Docker Server</h2>
+          <p data-i18n="modesSub">Use standalone directly on your Android phone, install as PWA on iPad/iPhone, or host the enterprise Docker stack.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <span class="mode-card-badge solid" data-i18n="m1Badge">Standalone Mobile App</span>
+            <h3 data-i18n="m1Title">Android APK + Capacitor iOS Project</h3>
+            <p data-i18n="m1Desc">The Android APK executes downloads, FFmpeg processing, live streaming, AOD standby, and Home Widget controls directly on your phone.</p>
+            <ul class="spec-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="m1p1">Background download, System Equalizer &amp; MediaSession Widget</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="m1p2">AMOLED Always-On Display &amp; Car Mode across phone and iPad</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="m1p3">Native Swift LocalMediaPlugin prepared for iOS builds</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <span class="mode-card-badge" data-i18n="m2Badge">Full Web &amp; Docker Stack</span>
+            <h3 data-i18n="m2Title">Laravel 12 + FastAPI + MySQL + Redis</h3>
+            <p data-i18n="m2Desc">Deploy the complete open-visitor or authenticated web studio with real-time SSE telemetry, scheduled queues, ClamAV scanning, and ZIP playlists.</p>
+            <ul class="spec-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="m2p1">Live Redis Pub/Sub progress + scheduled download jobs</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="m2p2">Open visitor access + admin quotas &amp; bandwidth controls</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="m2p3">Playlist batch recovery &amp; one-click streaming ZIP export</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Install -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="installKicker">Quick Setup</span>
+          <h2 data-i18n="installTitle">Install in 3 Steps</h2>
+          <p data-i18n="installSub">Ready right out of the box on Android — no server configuration needed.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="s1Title">Download APK v3.0</h3>
+            <p data-i18n="s1Desc">Tap Download Android APK above to save MediaDownloaderPro-v1.0.apk directly to your device.</p>
+          </div>
+          <div class="glass-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="s2Title">Install &amp; Grant Storage</h3>
+            <p data-i18n="s2Desc">Open the downloaded APK and allow installation from your browser when prompted.</p>
+          </div>
+          <div class="glass-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="s3Title">Stream, Download &amp; Pin Widget</h3>
+            <p data-i18n="s3Desc">Listen to Quran &amp; Algerian music, download 4K media, enable Always-On Display, and pin the Home Widget.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Profile -->
+    <section id="developer" class="section">
+      <div class="container">
+        <div class="dev-card">
+          <div class="dev-header">
+            <div class="dev-id">
+              <div class="dev-avatar">HB</div>
+              <div>
+                <span class="badge" style="margin-bottom:8px;" data-i18n="devBadge">Platform Architect &amp; Creator</span>
+                <h2 style="font-size:1.45rem;font-weight:900;letter-spacing:-0.025em;margin-bottom:4px;">Hamza Boubakar Seddik</h2>
+                <p style="font-size:0.9rem;color:var(--muted);">
+                  Welcome! I am Hamza Boubakar Seddik, Software Engineer and Multi-Platform Developer at the Ministry of Vocational Training and Education (MFEP) in Algiers, Algeria.
+                </p>
+              </div>
+            </div>
+            <div class="dev-trophy">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span>1st Place Winner · National Digital Transformation Hackathon 2026</span>
+            </div>
+          </div>
+
+          <div class="dev-pillars">
+            <div class="dev-pillar">
+              <div class="dev-pillar-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Specialization</span>
+              </div>
+              Enterprise Systems Architecture, ERP Platforms, Microservices, RESTful APIs, and Cross-Platform PWAs.
+            </div>
+            <div class="dev-pillar">
+              <div class="dev-pillar-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+                <span>Experience</span>
+              </div>
+              7+ years of hands-on software engineering, database design, and cloud production operations.
+            </div>
+            <div class="dev-pillar">
+              <div class="dev-pillar-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Achievement</span>
+              </div>
+              1st Place Winner at the National Digital Transformation Hackathon 2026.
+            </div>
+            <div class="dev-pillar">
+              <div class="dev-pillar-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Mission</span>
+              </div>
+              Building digital infrastructure that scales across the national territory.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand" data-i18n="footerCredit">Media Downloader Pro · Developed by Hamza Boubakar Seddik</div>
+      <div data-i18n="footerLegal">For authorized and copyright-compliant media acquisition only.</div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      en: {
+        navSub: "Studio v3.0 · On-Device Media Engine",
+        navFeatures: "All Features",
+        navModes: "Platforms",
+        navInstall: "Install",
+        navDev: "Architect",
+        badge: "Studio v3.0 · On-Device Python + FFmpeg + Quran + DZA Music + AOD",
+        heroTitle1: "Complete 4K Downloader",
+        heroTitle2: "& Live Audio & Media Studio",
+        heroDesc: "Runs independently on your phone via Wi-Fi or mobile data with embedded Python, yt-dlp, and FFmpeg — plus direct Holy Quran streaming, Algerian (DZA) & global music, Audio Spectrum Visualizer, Car Mode, AMOLED Always-On Display, System Equalizer, and Home Screen Widget.",
+        downloadBtn: "Download Android APK (v3.0)",
+        exploreBtn: "Explore All Features",
+        openWebBtn: "Open Web Studio",
+        paletteLabel: "3-Color Studio:",
+        tabStudio: "Studio",
+        tabDza: "DZA",
+        tabQuran: "Quran",
+        tabAod: "AOD",
+        phoneModePill: "PHONE",
+        phoneTask: "4K HDR + Audio Mux",
+        phonePlayerTitle: "System EQ & Spectrum",
+        phonePlayerSub: "MediaStyle lock-screen artwork, Home Screen Widget, Car Mode, A-B Loop & Sleep Timer.",
+        mockDzaTitle: "Algerian Music · DZA",
+        mockDzaSub: "Direct artist search by DZA country code + live Algerian stations with zero downloads.",
+        featuresKicker: "Complete Platform Suite",
+        featuresTitle: "Every Feature Built Into Studio v3.0",
+        featuresSub: "Engineered for on-device downloading, live Quran & Algerian music streaming, AMOLED standby control, and privacy without bypassing DRM.",
+        f1Title: "Standalone Phone Server",
+        f1Desc: "Embedded Python, yt-dlp, and FFmpeg work straight over your phone Wi-Fi or 4G/5G with a Foreground Service so downloads continue when minimized.",
+        f2Title: "System Equalizer & Studio Player",
+        f2Desc: "Hardware Android Equalizer active in background & lock-screen MediaSession, 0.5x–2.0x speed, A-B loop, Sleep Timer, PiP, and playlists.",
+        f3Title: "FFmpeg Trim, Compress & GIF",
+        f3Desc: "Cut exact segments (MM:SS / HH:MM:SS), re-scale resolution (360p–4320p), tune CRF compression, and export animated GIFs or JPG frames.",
+        f4Title: "Wi-Fi QR Transfer & System Share",
+        f4Desc: "Generate an instant QR code backed by a built-in HTTP Range server to transfer files to any nearby phone or PC, or share via Android Share Sheet.",
+        f5Title: "Private PIN Vault & Gallery Export",
+        f5Desc: "Protect sensitive downloads inside a SHA-256 PIN-locked vault, inspect FFprobe streams, or save directly into phone Gallery and Music.",
+        f6Title: "Glassmorphism & 3-Color Studio",
+        f6Desc: "Monochrome glass design with floating pill navigation for phones and iPads, Dark/Light modes, and a live 3-color palette studio.",
+        f7Title: "Subtitles (.SRT/.VTT) & ID3 Tags",
+        f7Desc: "Extract, embed, or burn captions, view synced lyrics in the player, and rewrite Title, Artist, and Album metadata tags inside audio and MP4 files.",
+        f8Title: "One-Click Presets & Deduplication",
+        f8Desc: "Save custom export presets, automatically warn before re-downloading existing links, monitor live speed and ETA, and manage batch playlists cleanly.",
+        f9Title: "SSRF Security & Intent Share",
+        f9Desc: "Share URLs directly from YouTube or browser into Media Downloader Pro via Android Intent, guarded by strict SSRF filtering and magic-byte validation.",
+        f10Title: "Holy Quran Live Streaming",
+        f10Desc: "Browse 246+ reciters from MP3Quran v3 and 114 Surahs with crisp Uthmani script from Quran.com v4, verse-by-verse playback, Repeat Ayah/Surah, and zero downloads.",
+        f11Title: "Algerian (DZA) & Global Music",
+        f11Desc: "Dedicated DZA section covering Raï, Chaâbi, Kabyle, Chaoui, Andalusi, and Algerian Variety with singer search by country code DZA and live DZA radio streams — online playback only.",
+        f12Title: "Car Mode, AMOLED AOD & Widget",
+        f12Desc: "Configurable Always-On Display with AMOLED power saving, automatic standby activation, Car Driving UI, Audio Spectrum Visualizer, and Android Home Screen Widget.",
+        modesKicker: "Multi-Platform Architecture",
+        modesTitle: "Android, iPad, iOS & Full Docker Server",
+        modesSub: "Use standalone directly on your Android phone, install as PWA on iPad/iPhone, or host the enterprise Docker stack.",
+        m1Badge: "Standalone Mobile App",
+        m1Title: "Android APK + Capacitor iOS Project",
+        m1Desc: "The Android APK executes downloads, FFmpeg processing, live streaming, AOD standby, and Home Widget controls directly on your phone.",
+        m1p1: "Background download, System Equalizer & MediaSession Widget",
+        m1p2: "AMOLED Always-On Display & Car Mode across phone and iPad",
+        m1p3: "Native Swift LocalMediaPlugin prepared for iOS builds",
+        m2Badge: "Full Web & Docker Stack",
+        m2Title: "Laravel 12 + FastAPI + MySQL + Redis",
+        m2Desc: "Deploy the complete open-visitor or authenticated web studio with real-time SSE telemetry, scheduled queues, ClamAV scanning, and ZIP playlists.",
+        m2p1: "Live Redis Pub/Sub progress + scheduled download jobs",
+        m2p2: "Open visitor access + admin quotas & bandwidth controls",
+        m2p3: "Playlist batch recovery & one-click streaming ZIP export",
+        installKicker: "Quick Setup",
+        installTitle: "Install in 3 Steps",
+        installSub: "Ready right out of the box on Android — no server configuration needed.",
+        s1Title: "Download APK v3.0",
+        s1Desc: "Tap Download Android APK above to save MediaDownloaderPro-v1.0.apk directly to your device.",
+        s2Title: "Install & Grant Storage",
+        s2Desc: "Open the downloaded APK and allow installation from your browser when prompted.",
+        s3Title: "Stream, Download & Pin Widget",
+        s3Desc: "Listen to Quran & Algerian music, download 4K media, enable Always-On Display, and pin the Home Widget.",
+        devBadge: "Platform Architect & Creator",
+        footerCredit: "Media Downloader Pro · Developed by Hamza Boubakar Seddik",
+        footerLegal: "For authorized and copyright-compliant media acquisition only."
+      },
+      fr: {
+        navSub: "Studio v3.0 · Moteur Média Embarqué",
+        navFeatures: "Fonctionnalités",
+        navModes: "Plateformes",
+        navInstall: "Installation",
+        navDev: "Architecte",
+        badge: "Studio v3.0 · Python + FFmpeg + Coran + Musique DZA + AOD",
+        heroTitle1: "Téléchargeur 4K Complet",
+        heroTitle2: "& Studio Audio & Média Live",
+        heroDesc: "Fonctionne directement sur téléphone en Wi-Fi ou 4G/5G avec Python, yt-dlp et FFmpeg intégrés, plus le streaming du Saint Coran, la musique algérienne (DZA) et mondiale, l'analyseur spectral, Mode Conduite, Always-On Display AMOLED, égaliseur système et Widget d'accueil.",
+        downloadBtn: "Télécharger l'APK Android (v3.0)",
+        exploreBtn: "Toutes les fonctionnalités",
+        openWebBtn: "Ouvrir le Studio Web",
+        paletteLabel: "Studio 3 Couleurs :",
+        tabStudio: "Studio",
+        tabDza: "DZA",
+        tabQuran: "Coran",
+        tabAod: "AOD",
+        phoneModePill: "MOBILE",
+        phoneTask: "Fusion 4K HDR + Audio",
+        phonePlayerTitle: "Égaliseur Système & Spectre",
+        phonePlayerSub: "Pochette MediaStyle, Widget d'accueil Android, Mode Conduite, boucle A-B et minuterie.",
+        mockDzaTitle: "Musique Algérienne · DZA",
+        mockDzaSub: "Recherche par artiste avec code pays DZA et flux radio directs sans téléchargement.",
+        featuresKicker: "Suite Complète",
+        featuresTitle: "Toutes les Capacités dans Studio v3.0",
+        featuresSub: "Conçu pour le téléchargement local, l'écoute directe du Coran et de la musique algérienne, et l'affichage permanent AMOLED sans contournement DRM.",
+        f1Title: "Serveur Intégré au Téléphone",
+        f1Desc: "Python, yt-dlp et FFmpeg tournent via votre Wi-Fi ou 4G/5G avec services en arrière-plan même si l'application est minimisée.",
+        f2Title: "Égaliseur Système & Lecteur Studio",
+        f2Desc: "Égaliseur matériel Android actif en arrière-plan et écran verrouillé MediaSession, vitesse 0.5x–2x, boucle A-B et minuterie.",
+        f3Title: "Découpage FFmpeg, Compression & GIF",
+        f3Desc: "Coupez des segments exacts (MM:SS), redimensionnez jusqu'en 8K/4K, compressez en CRF et exportez des GIF animés ou captures JPG.",
+        f4Title: "Transfert QR Wi-Fi & Partage Système",
+        f4Desc: "Générez un QR code scannable alimenté par un serveur HTTP Range intégré, ou partagez via la feuille système Android.",
+        f5Title: "Coffre Privé PIN & Export Galerie",
+        f5Desc: "Verrouillez vos médias privés par code PIN SHA-256, éditez les catégories ou enregistrez directement dans la Galerie.",
+        f6Title: "Glassmorphism & Studio 3 Couleurs",
+        f6Desc: "Interface en verre dépoli avec barre flottante unifiée sur mobile et iPad, thèmes sombre/clair et studio de personnalisation à 3 couleurs.",
+        f7Title: "Sous-titres (.SRT/.VTT) & Tags ID3",
+        f7Desc: "Téléchargez ou incrustez les sous-titres et modifiez titre, artiste et album dans vos fichiers audio et MP4.",
+        f8Title: "Modèles Rapides & Anti-Doublons",
+        f8Desc: "Enregistrez vos préréglages favoris, évitez les doublons, suivez la vitesse en direct et gérez vos playlists.",
+        f9Title: "Sécurité SSRF & Partage Direct",
+        f9Desc: "Envoyez un lien depuis YouTube ou votre navigateur vers l'application avec validation SSRF et contrôle binaire.",
+        f10Title: "Saint Coran en Streaming Direct",
+        f10Desc: "Plus de 246 récitateurs MP3Quran v3 et les 114 sourates en texte uthmanique Quran.com v4 avec répétition par verset ou sourate.",
+        f11Title: "Musique Algérienne (DZA) & Mondiale",
+        f11Desc: "Section DZA dédiée au Raï, Chaâbi, Kabyle, Chaoui, Andalou et Variété algérienne avec recherche d'artistes DZA en écoute directe.",
+        f12Title: "Mode Conduite, AOD AMOLED & Widget",
+        f12Desc: "Always-On Display configurable avec économie AMOLED, veille automatique, Mode Conduite, spectre audio et Widget d'écran d'accueil.",
+        modesKicker: "Architecture Multi-Plateforme",
+        modesTitle: "Android, iPad, iOS & Serveur Docker",
+        modesSub: "Autonome sur téléphone Android, PWA sur iPad/iPhone, ou déploiement serveur complet.",
+        m1Badge: "Application Mobile Autonome",
+        m1Title: "APK Android + Projet Capacitor iOS",
+        m1Desc: "L'APK Android exécute téléchargements, FFmpeg, streaming live, veille AOD et Widget directement sur l'appareil.",
+        m1p1: "Téléchargement en arrière-plan, Égaliseur Système et Widget d'accueil",
+        m1p2: "Always-On Display AMOLED et Mode Conduite sur mobile et iPad",
+        m1p3: "Plugin natif Swift LocalMediaPlugin prêt pour iOS",
+        m2Badge: "Stack Web & Docker Complet",
+        m2Title: "Laravel 12 + FastAPI + MySQL + Redis",
+        m2Desc: "Déployez le studio web ouvert ou authentifié avec télémétrie SSE, planification, ClamAV et exports ZIP.",
+        m2p1: "Progression SSE temps réel via Redis Pub/Sub",
+        m2p2: "Accès visiteur ouvert + quotas et limites de débit admin",
+        m2p3: "Reprise sur échec de playlist et téléchargement ZIP",
+        installKicker: "Démarrage Rapide",
+        installTitle: "Installation en 3 Étapes",
+        installSub: "Prêt à l'emploi sur Android sans aucune configuration serveur.",
+        s1Title: "Téléchargez l'APK v3.0",
+        s1Desc: "Appuyez sur Télécharger ci-dessus pour obtenir MediaDownloaderPro-v1.0.apk.",
+        s2Title: "Installez l'Application",
+        s2Desc: "Ouvrez le fichier APK et autorisez l'installation depuis votre navigateur si demandé.",
+        s3Title: "Écoutez, Téléchargez & Épinglez le Widget",
+        s3Desc: "Écoutez Coran et musique DZA, téléchargez en 4K, activez Always-On Display et ajoutez le Widget.",
+        devBadge: "Architecte & Développeur de la Plateforme",
+        footerCredit: "Media Downloader Pro · Développé par Hamza Boubakar Seddik",
+        footerLegal: "Strictement destiné aux téléchargements autorisés et conformes."
+      },
+      ar: {
+        navSub: "إصدار Studio v3.0 · محرك وسائط وبث متكامل",
+        navFeatures: "كل المميزات",
+        navModes: "المنصات",
+        navInstall: "التثبيت",
+        navDev: "المطور",
+        badge: "الإصدار Studio v3.0 · محرك الهاتف + القرآن + الأغاني الجزائرية DZA + شاشة AOD",
+        heroTitle1: "محمّل 4K المتكامل",
+        heroTitle2: "واستوديو الصوتيات والبث المباشر",
+        heroDesc: "يعمل مستقلاً على هاتفك عبر الواي فاي أو بيانات الهاتف بمحرك Python و yt-dlp و FFmpeg، ويضم قسم القرآن الكريم والموسيقى الجزائرية (DZA) والعالمية دون تحميل، مع مصور الترددات ووضع القيادة و Always-On Display الموفر للطاقة ومعادل الصوت على مستوى النظام وودجت الشاشة الرئيسية.",
+        downloadBtn: "تحميل تطبيق الأندرويد (v3.0 APK)",
+        exploreBtn: "استعراض كافة المميزات",
+        openWebBtn: "فتح منصة الويب",
+        paletteLabel: "ألوان المنصة (3 ألوان):",
+        tabStudio: "الاستوديو",
+        tabDza: "الجزائر DZA",
+        tabQuran: "القرآن",
+        tabAod: "شاشة AOD",
+        phoneModePill: "الهاتف",
+        phoneTask: "دمج 4K HDR مع الصوت",
+        phonePlayerTitle: "معادل الصوت ومصور الترددات",
+        phonePlayerSub: "ودجت الشاشة الرئيسية، معادل نظام Android، وضع القيادة التفاعلي، تكرار A-B ومؤقت النوم.",
+        mockDzaTitle: "الأغاني الجزائرية · DZA",
+        mockDzaSub: "بحث باسم الفنان الجزائري باستخدام رمز البلد DZA مع إذاعات حية بدون تحميل.",
+        featuresKicker: "منظومة شاملة v3.0",
+        featuresTitle: "كل الأدوات التي تحتاجها في منصة واحدة",
+        featuresSub: "مصمم للتحميل المحلي السريع، البث المباشر للقرآن الكريم والأغاني، والتحكم الكامل في وضع الاستعداد وخصوصية الجهاز دون تجاوز DRM.",
+        f1Title: "الهاتف يعمل كخادم مستقل",
+        f1Desc: "محرك Python و yt-dlp و FFmpeg مدمج داخل التطبيق ويعمل عبر إنترنت الهاتف مع خدمة خلفية لاستمرار التحميل عند الخروج.",
+        f2Title: "معادل الصوت على مستوى النظام",
+        f2Desc: "ربط مباشر لمعادل Android Equalizer داخل MediaPlaybackService ليعمل في الخلفية وعلى شاشة القفل، مع سرعة 2x وتكرار A-B.",
+        f3Title: "استوديو القص والضغط وتحويل GIF",
+        f3Desc: "قص المقاطع بدقة الثواني (MM:SS)، تصغير الأبعاد حتى 4K/8K، ضغط حجم الفيديو عبر FFmpeg، وتصدير GIF أو صور JPG.",
+        f4Title: "مشاركة عبر رمز QR ومشاركة النظام",
+        f4Desc: "أنشئ رمز QR فوري لنقل الملفات لأي هاتف أو حاسوب على نفس شبكة Wi-Fi عبر خادم Range مدمج، أو شارك مباشرة عبر نظام الهاتف.",
+        f5Title: "مكتبة خاصة بـ PIN وحفظ في المعرض",
+        f5Desc: "اقفل ملفاتك الخاصة برمز PIN مشفّر بـ SHA-256، افحص تفاصيل الترميز بـ FFprobe، أو احفظ المقاطع في معرض الهاتف مباشرة.",
+        f6Title: "تصميم زجاجي واستوديو 3 ألوان",
+        f6Desc: "واجهة Glassmorphism زجاجية بشريط عائم أنيق على الهاتف والآيباد مع الوضع الداكن والفاتح وحرية تخصيص 3 ألوان مستقلة للمنصة.",
+        f7Title: "الترجمات (.SRT/.VTT) والوسوم ID3",
+        f7Desc: "تنزيل أو دمج أو حرق الترجمة، عرض الكلمات المتزامنة أثناء التشغيل، وتعديل عنوان واسم الفنان والألبوم داخل الملف.",
+        f8Title: "قوالب التصدير ومنع التكرار",
+        f8Desc: "احفظ قوالبك السريعة بنقرة واحدة، احصل على تنبيه قبل إعادة تحميل رابط مكرر، وأدر قوائم التشغيل بكفاءة.",
+        f9Title: "حماية SSRF والمشاركة المباشرة",
+        f9Desc: "أرسل الرابط مباشرة من يوتيوب أو المتصفح إلى التطبيق مع حماية SSRF صارمة والتحقق من نوع الملف الحقيقي.",
+        f10Title: "القرآن الكريم مباشرة",
+        f10Desc: "أكثر من 246 قارئاً من MP3Quran و114 سورة بالنص العثماني من Quran.com مع الاستماع آية بآية أو السورة كاملة وتكرار الآية أو السورة دون تحميل.",
+        f11Title: "الأغاني الجزائرية (DZA) والعالمية",
+        f11Desc: "قسم جزائري متكامل يشمل الراي، الشعبي، القبائلي، الشاوي، الأندلسية وموسيقى متنوعة، مع بحث عن المغني برمز البلد DZA وبث مباشر فقط.",
+        f12Title: "وضع القيادة، شاشة AOD AMOLED والودجت",
+        f12Desc: "شاشة عرض دائمة قابلة للتخصيص من الإعدادات بتوفير طاقة AMOLED ودخول تلقائي عند الاستعداد، مع وضع القيادة ومصور الترددات وودجت الشاشة الرئيسية.",
+        modesKicker: "معمارية متعددة المنصات",
+        modesTitle: "أندرويد وآيباد وآيفون وخادم Docker",
+        modesSub: "يعمل مستقلاً على هاتفك الأندرويد، وكتطبيق ويب PWA على الآيباد والآيفون، أو مع خادم Docker الكامل.",
+        m1Badge: "تطبيق الهاتف المستقل",
+        m1Title: "تطبيق Android APK + مشروع iOS",
+        m1Desc: "يعالج التطبيق التحميلات والقص والبث المباشر وشاشة AOD والودجت على هاتفك اعتماداً على الواي فاي أو بيانات الهاتف.",
+        m1p1: "خدمات خلفية للتحميل مع معادل الصوت وودجت الشاشة الرئيسية",
+        m1p2: "شاشة عرض دائمة AMOLED ووضع القيادة على الهاتف والآيباد",
+        m1p3: "إضافة Swift أصلية LocalMediaPlugin مهيأة لبناء نسخة iOS",
+        m2Badge: "منظومة الويب وخادم Docker",
+        m2Title: "Laravel 12 + FastAPI + MySQL + Redis",
+        m2Desc: "استضف المنصة المفتوحة للزوار مع بث التقدم SSE والجدولة وفحص الفيروسات ClamAV وتنزيل القوائم كملف ZIP.",
+        m2p1: "بث لحظي للتقدم عبر Redis Pub/Sub وطوابير معالجة مجدولة",
+        m2p2: "ولوج مفتوح للزوار مع حصص تخزين وإدارة متكاملة للمشرف",
+        m2p3: "استئناف العناصر الفاشلة في قوائم التشغيل وتصدير ZIP",
+        installKicker: "بدء سريع",
+        installTitle: "التثبيت في 3 خطوات",
+        installSub: "جاهز للعمل فوراً على الأندرويد دون الحاجة لإعداد أي خادم.",
+        s1Title: "حمّل ملف v3.0 APK",
+        s1Desc: "اضغط على زر تحميل تطبيق الأندرويد بالأعلى لحفظ MediaDownloaderPro-v1.0.apk على جهازك.",
+        s2Title: "ثبّت التطبيق على الهاتف",
+        s2Desc: "افتح الملف المحمّل واسمح بالتثبيت من المتصفح عند طلب إذن النظام.",
+        s3Title: "استمع وحمّل وثبّت الودجت",
+        s3Desc: "استمتع بالقرآن والموسيقى الجزائرية، حمّل بجودة 4K، فعّل Always-On Display وأضف الودجت لشاشتك الرئيسية.",
+        devBadge: "مهندس ومطوّر المنصة",
+        footerCredit: "تم تطوير المنصة من طرف حمزة بوبكر الصديق · Media Downloader Pro",
+        footerLegal: "للاستخدام المصرح به والمتوافق مع حقوق النشر فقط."
+      }
+    };
+
+    const PRESETS = {
+      mono: { primary: 'mono', secondary: 'mono', surface: 'mono' },
+      ocean: { primary: '#06b6d4', secondary: '#3b82f6', surface: '#0c1836' },
+      emerald: { primary: '#10b981', secondary: '#14b8a6', surface: '#06261e' },
+      amber: { primary: '#f59e0b', secondary: '#f43f5e', surface: '#2b130c' },
+      violet: { primary: '#8b5cf6', secondary: '#ec4899', surface: '#1b1033' }
+    };
+
+    const langSelect = document.getElementById('langSelect');
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('themeIconSun');
+    const moonIcon = document.getElementById('themeIconMoon');
+    const landingColorPicker = document.getElementById('landingColorPicker');
+    const swatchBtns = document.querySelectorAll('.swatch-btn');
+    const screenTabBtns = document.querySelectorAll('.screen-tab-btn');
+    const phoneScreen = document.getElementById('phoneScreen');
+
+    function luminance(hex) {
+      const h = hex.replace('#', '');
+      if (h.length !== 6) return 0;
+      const r = parseInt(h.slice(0, 2), 16) / 255;
+      const g = parseInt(h.slice(2, 4), 16) / 255;
+      const b = parseInt(h.slice(4, 6), 16) / 255;
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function applyPalette(presetOrHex) {
+      const root = document.documentElement;
+      const theme = root.getAttribute('data-theme') || 'dark';
+      const p = PRESETS[presetOrHex] || { primary: presetOrHex, secondary: presetOrHex, surface: 'mono' };
+      const primaryEff = p.primary === 'mono' ? (theme === 'dark' ? '#ffffff' : '#09090b') : p.primary;
+      const secondaryEff = p.secondary === 'mono' ? (theme === 'dark' ? '#a1a1aa' : '#52525b') : p.secondary;
+      const heroBg = p.surface === 'mono'
+        ? (theme === 'dark' ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.76)')
+        : `${p.surface}cc`;
+
+      const fg = luminance(primaryEff) > 0.56 ? '#09090b' : '#ffffff';
+      const soft = p.primary === 'mono' ? (theme === 'dark' ? 'rgba(255,255,255,0.14)' : 'rgba(9,9,11,0.09)') : `${primaryEff}26`;
+      const glow = p.primary === 'mono' ? (theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(113,113,122,0.2)') : `${primaryEff}3b`;
+
+      root.style.setProperty('--accent', primaryEff);
+      root.style.setProperty('--accent-fg', fg);
+      root.style.setProperty('--secondary', secondaryEff);
+      root.style.setProperty('--hero-bg', heroBg);
+      root.style.setProperty('--accent-soft', soft);
+      root.style.setProperty('--accent-glow', glow);
+
+      swatchBtns.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-preset') === presetOrHex);
+      });
+      localStorage.setItem('mdp_landing_accent', presetOrHex);
+    }
+
+    function syncThemeIcon(theme) {
+      sunIcon.style.display = theme === 'dark' ? 'block' : 'none';
+      moonIcon.style.display = theme === 'dark' ? 'none' : 'block';
+    }
+
+    function applyLang(lang) {
+      const dict = i18n[lang] || i18n.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      if (window.location.pathname.indexOf('/download') === 0) {
+        const openBtn = document.getElementById('openWebBtn');
+        if (openBtn) {
+          openBtn.setAttribute('href', '/');
+          openBtn.textContent = dict.openWebBtn || openBtn.textContent;
+        }
+      }
+      localStorage.setItem('mdp_landing_lang', lang);
+    }
+
+    screenTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-screen') || 'studio';
+        screenTabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.phone-view').forEach((v) => v.classList.remove('active'));
+        const el = document.getElementById(`view-${target}`);
+        if (el) el.classList.add('active');
+        phoneScreen.classList.toggle('aod-oled', target === 'aod');
+      });
+    });
+
+    const savedLang = localStorage.getItem('mdp_landing_lang') || 'ar';
+    langSelect.value = savedLang;
+    applyLang(savedLang);
+    langSelect.addEventListener('change', (e) => applyLang(e.target.value));
+
+    const savedTheme = localStorage.getItem('mdp_landing_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    syncThemeIcon(savedTheme);
+
+    const savedAccent = localStorage.getItem('mdp_landing_accent') || 'mono';
+    applyPalette(savedAccent);
+
+    swatchBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyPalette(btn.getAttribute('data-preset') || 'mono'));
+    });
+    landingColorPicker.addEventListener('input', (e) => applyPalette(e.target.value));
+
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      syncThemeIcon(next);
+      localStorage.setItem('mdp_landing_theme', next);
+      applyPalette(localStorage.getItem('mdp_landing_accent') || 'mono');
+    });
+  </script>
+</body>
+</html>
